@@ -1,8 +1,10 @@
-from flask import Flask, jsonify # type: ignore
+from flask import Flask, jsonify 
+from flask_cors import CORS  
 from preco import buscar_preco_jogo
 from coletor_steam import buscar_hype_steam
 
 app = Flask(__name__)
+CORS(app)  # 2. Ativamos o CORS para liberar o acesso ao nosso Frontend!
 
 @app.route('/')
 def rota_principal():
@@ -16,14 +18,9 @@ def rota_preco(nome_do_jogo):
     else:
         return jsonify({"erro": "Jogo não encontrado"}), 404
 
-# NOVA ROTA: O <app_id> captura o número do jogo na barra de endereços
 @app.route('/api/hype/<app_id>')
 def rota_hype(app_id):
-    
-    # SUA MISSÃO 2: Como chamamos a função que importamos lá em cima 
-    # e passamos a variável 'app_id' para dentro dela?
     resultado = buscar_hype_steam(app_id)
-    
     if resultado:
         return jsonify(resultado)
     else:
