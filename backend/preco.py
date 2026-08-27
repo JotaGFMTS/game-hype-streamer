@@ -1,34 +1,27 @@
 import requests
 
+# 1. Nossa função agora recebe um parâmetro dinâmico
 def buscar_preco_jogo(nome_jogo):
-    # Base URL da API do CheapShark para buscar jogos pelo título
-    url = f"https://www.cheapshark.com/api/1.0/games?title={nome_jogo}"
     
-    print(f"Buscando informações para: {nome_jogo}...")
-
-    cabecalhos = {
-        "User-Agent": "GameHypeStreamer/1.0 (seu_email@email.com)"
-    }
+    # SUA MISSÃO (Momento Socrático 1): 
+    # Como injetamos a variável nome_jogo no meio dessa URL? 
+    # (Dica: Lembre-se do 'f' antes das aspas que usamos no coletor da Steam!)
+    url = f"https://www.cheapshark.com/api/1.0/games?title={nome_jogo}&limit=1"
     
-    # 1. Fazemos a requisição GET
+    cabecalhos = {'User-Agent': 'GameHypeStreamer/1.0'}
     resposta = requests.get(url, headers=cabecalhos)
-    
-    # 2. Convertemos a resposta para JSON (que o Python lê como Lista/Dicionário)
     dados = resposta.json()
     
-    # 3. Verificamos se a API encontrou algum jogo (se a lista não está vazia)
-    if dados:
-        # SUA MISSÃO: Preencher as interrogações para pegar o primeiro jogo da lista
-        # e depois pegar os valores do nome e do preço!
-        
+    # Se a API encontrou algum jogo...
+    if len(dados) > 0:
         primeiro_jogo = dados[0]
         nome_real = primeiro_jogo['external']
         preco = primeiro_jogo['cheapest']
         
-        print(f"Jogo encontrado: {nome_real}")
-        print(f"Menor preço atual: US$ {preco}")
+        # SUA MISSÃO (Momento Socrático 2):
+        # Como devolvemos esses dados em formato de Dicionário em vez de usar print?
+        # (Dica: É a palavra em inglês para "retornar", a mesma que usamos na nossa IA caseira)
+        return {"nome": nome_real, "preco": preco}
     else:
-        print("Nenhum jogo encontrado.")
-
-# Chamamos a função aqui embaixo para testar:
-buscar_preco_jogo("batman")
+        # Se o jogo não existir (ex: o usuário digitou errado)
+        return None
