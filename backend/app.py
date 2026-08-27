@@ -1,5 +1,5 @@
-from flask import Flask, jsonify 
-from flask_cors import CORS  
+from flask import Flask, jsonify  # type: ignore
+from flask_cors import CORS   # type: ignore
 from preco import buscar_preco_jogo
 from coletor_steam import buscar_hype_steam
 
