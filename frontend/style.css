@@ -1,0 +1,78 @@
+/* Estilos Globais e Tema Escuro Gamer */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #121214;
+    color: #e1e1e6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background-color: #202024;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    width: 400px;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 24px;
+    font-size: 24px;
+    color: #00b37e; /* Verde estilo Steam/Gaming */
+}
+
+.busca {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+input {
+    flex: 1;
+    padding: 12px;
+    background-color: #121214;
+    border: 1px solid #29292e;
+    border-radius: 6px;
+    color: white;
+    font-size: 16px;
+}
+
+input:focus {
+    border-color: #00b37e;
+    outline: none;
+}
+
+button {
+    padding: 12px 20px;
+    background-color: #00b37e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background-color: #00875f;
+}
+
+.resultados {
+    text-align: left;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Caixas de respostas que o JavaScript vai preencher */
+.card-resultado {
+    background-color: #121214;
+    padding: 15px;
+    border-radius: 6px;
+    border-left: 4px solid #00b37e;
+}
